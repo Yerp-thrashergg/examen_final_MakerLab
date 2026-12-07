@@ -1,4 +1,4 @@
-package cl.duoc.makerlab;
+package cl.duoc.makerlab.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
