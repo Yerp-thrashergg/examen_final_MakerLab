@@ -42,7 +42,6 @@ public class CorteLaser extends TrabajoFabricacion {
     }
 
     // toString:
-
     @Override
     public String toString() {
         return super.toString() +"CorteLaser{" +
