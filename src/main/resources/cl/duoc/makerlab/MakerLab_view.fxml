@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1220.0"
+            stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.makerlab.controller.HelloController">
+
+    <!-- ================= BARRA SUPERIOR ================= -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="top-bar">
+            <VBox spacing="2.0">
+                <Label text="MakerLab" styleClass="app-title"/>
+                <Label text="Sistema de Fabricación Digital · Impresión 3D y Corte Láser" styleClass="app-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                <Label fx:id="lblCapacidad3D" text="Impresión 3D: 0 / 8" styleClass="capacity-pill-3d"/>
+                <Label fx:id="lblCapacidadLaser" text="Corte Láser: 0 / 5" styleClass="capacity-pill-laser"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ================= PANEL IZQUIERDO ================= -->
+    <left>
+        <VBox prefWidth="360.0" spacing="12.0">
+            <padding>
+                <Insets top="14.0" right="8.0" bottom="14.0" left="14.0"/>
+            </padding>
+
+            <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="card-panel" VBox.vgrow="ALWAYS">
+                <tabs>
+                    <!-- Pestaña 1: Nuevo Trabajo -->
+                    <Tab text="Nuevo Trabajo">
+                        <content>
+                            <ScrollPane fitToWidth="true" styleClass="transparent-scroll">
+                                <content>
+                                    <VBox spacing="10.0">
+                                        <padding>
+                                            <Insets top="12.0" right="10.0" bottom="12.0" left="10.0"/>
+                                        </padding>
+
+                                        <Label text="Cliente (máx. 5 trabajos)" styleClass="section-label"/>
+                                        <ComboBox fx:id="cbCliente" prefWidth="310.0" promptText="Seleccione un cliente..."/>
+
+                                        <Label text="Tipo de trabajo" styleClass="section-label"/>
+                                        <ComboBox fx:id="cbTipoTrabajo" prefWidth="310.0" promptText="Impresión 3D / Corte Láser"/>
+
+                                        <Label text="Descripción del proyecto" styleClass="section-label"/>
+                                        <TextField fx:id="txtDescripcion" promptText="Ej: Carcasa Arduino / Letrero acrílico"/>
+
+                                        <Separator/>
+
+                                        <!-- Bloque Impresión 3D -->
+                                        <VBox fx:id="panel3D" spacing="8.0" styleClass="panel-3d-box">
+                                            <Label text="PARÁMETROS IMPRESIÓN 3D" styleClass="badge-title-3d"/>
+                                            <Label text="Material (PLA / ABS / PETG)" styleClass="section-label"/>
+                                            <ComboBox fx:id="cbMaterial3D" prefWidth="290.0" promptText="Seleccione material 3D"/>
+
+                                            <GridPane hgap="10.0" vgap="6.0">
+                                                <columnConstraints>
+                                                    <ColumnConstraints percentWidth="50.0"/>
+                                                    <ColumnConstraints percentWidth="50.0"/>
+                                                </columnConstraints>
+                                                <rowConstraints>
+                                                    <RowConstraints/>
+                                                    <RowConstraints/>
+                                                </rowConstraints>
+                                                <children>
+                                                    <Label text="Gramos (1-1000)" styleClass="section-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                                    <Label text="Horas (1-48)" styleClass="section-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                                    <Spinner fx:id="spGramos" editable="true" prefWidth="140.0" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                                    <Spinner fx:id="spHoras3D" editable="true" prefWidth="140.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                                </children>
+                                            </GridPane>
+                                        </VBox>
+
+                                        <!-- Bloque Corte Láser -->
+                                        <VBox fx:id="panelLaser" managed="false" spacing="8.0" styleClass="panel-laser-box" visible="false">
+                                            <Label text="PARÁMETROS CORTE LÁSER" styleClass="badge-title-laser"/>
+                                            <Label text="Material (Madera / Acrílico / Cartón)" styleClass="section-label"/>
+                                            <ComboBox fx:id="cbMaterialLaser" prefWidth="290.0" promptText="Seleccione material láser"/>
+
+                                            <GridPane hgap="10.0" vgap="6.0">
+                                                <columnConstraints>
+                                                    <ColumnConstraints percentWidth="50.0"/>
+                                                    <ColumnConstraints percentWidth="50.0"/>
+                                                </columnConstraints>
+                                                <rowConstraints>
+                                                    <RowConstraints/>
+                                                    <RowConstraints/>
+                                                </rowConstraints>
+                                                <children>
+                                                    <Label text="Superficie cm² (1-10000)" styleClass="section-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                                    <Label text="Minutos (1-600)" styleClass="section-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                                    <Spinner fx:id="spSuperficie" editable="true" prefWidth="140.0" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                                    <Spinner fx:id="spMinutosLaser" editable="true" prefWidth="140.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                                </children>
+                                            </GridPane>
+                                        </VBox>
+
+                                        <!-- Precio estimado -->
+                                        <HBox alignment="CENTER_LEFT" styleClass="price-box">
+                                            <Label text="Costo estimado:" styleClass="price-label"/>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Label fx:id="lblPrecioEstimado" text="0" styleClass="price-text"/>
+                                        </HBox>
+
+                                        <Button fx:id="btnRegistrarTrabajo" text="Registrar Trabajo"
+                                                prefWidth="310.0" styleClass="btn-primary"/>
+                                    </VBox>
+                                </content>
+                            </ScrollPane>
+                        </content>
+                    </Tab>
+
+                    <!-- Pestaña 2: Clientes -->
+                    <Tab text="Clientes">
+                        <content>
+                            <VBox spacing="10.0">
+                                <padding>
+                                    <Insets top="14.0" right="12.0" bottom="14.0" left="12.0"/>
+                                </padding>
+
+                                <VBox spacing="8.0" styleClass="panel-cliente-box">
+                                    <Label text="REGISTRO DE CLIENTE" styleClass="badge-title-cliente"/>
+
+                                    <Label text="Identificador (RUT / ID)" styleClass="section-label"/>
+                                    <TextField fx:id="txtClienteId" promptText="Ej: 19.456.789-K"/>
+
+                                    <Label text="Nombre completo" styleClass="section-label"/>
+                                    <TextField fx:id="txtClienteNombre" promptText="Ej: Camila Soto"/>
+
+                                    <Label text="Correo electrónico" styleClass="section-label"/>
+                                    <TextField fx:id="txtClienteCorreo" promptText="camila@correo.cl"/>
+
+                                    <Label text="Teléfono" styleClass="section-label"/>
+                                    <TextField fx:id="txtClienteTelefono" promptText="+56 9 1234 5678"/>
+                                </VBox>
+
+                                <Region VBox.vgrow="ALWAYS"/>
+
+                                <Button fx:id="btnGuardarCliente" text="Guardar Cliente"
+                                        prefWidth="310.0" styleClass="btn-cliente"/>
+                            </VBox>
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+        </VBox>
+    </left>
+
+    <!-- ================= PANEL CENTRAL ================= -->
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets top="14.0" right="14.0" bottom="14.0" left="8.0"/>
+            </padding>
+
+            <!-- Leyenda visual de estados (Regla I2) + Acción -->
+            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="legend-bar">
+                <Label text="Estados:" styleClass="section-label"/>
+                <Label text="Recibido" styleClass="legend-recibido"/>
+                <Label text="En fabricación" styleClass="legend-fabricacion"/>
+                <Label text="Finalizado" styleClass="legend-finalizado"/>
+                <Label text="Entregado" styleClass="legend-entregado"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnAvanzarEstado" text="Avanzar Estado" styleClass="btn-advance"/>
+            </HBox>
+
+            <!-- Tabla principal de trabajos -->
+            <TableView fx:id="tablaTrabajos" VBox.vgrow="ALWAYS">
+                <placeholder>
+                    <Label text="Aún no hay trabajos de fabricación registrados en MakerLab." styleClass="placeholder-text"/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="140.0"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="145.0"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="115.0"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="180.0"/>
+                    <TableColumn fx:id="colDetalle" text="Especificaciones" prefWidth="170.0"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="95.0"/>
+                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="90.0"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="120.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- ================= BARRA INFERIOR ================= -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="bottom-bar">
+            <Label fx:id="lblMensaje" text="Listo. Selecciona un trabajo en la tabla para gestionar su estado."
+                   styleClass="bottom-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
