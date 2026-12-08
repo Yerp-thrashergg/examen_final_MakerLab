@@ -1,0 +1,399 @@
+/* ================= BASE GENERAL CON COLOR ================= */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: linear-gradient(to bottom right, #E0E7FF, #E0F2FE, #F0FDF4);
+}
+
+.transparent-scroll,
+.transparent-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ================= BARRA SUPERIOR ================= */
+.top-bar {
+    -fx-background-color: linear-gradient(to right, #0F172A, #1E3A8A, #3730A3);
+    -fx-padding: 14 20;
+    -fx-border-color: transparent transparent #38BDF8 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.app-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #BAE6FD;
+    -fx-font-size: 12px;
+}
+
+.capacity-pill-3d {
+    -fx-background-color: #0C4A6E;
+    -fx-text-fill: #7DD3FC;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14;
+    -fx-background-radius: 18;
+    -fx-border-color: #38BDF8;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 18;
+}
+
+.capacity-pill-laser {
+    -fx-background-color: #78350F;
+    -fx-text-fill: #FDE68A;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14;
+    -fx-background-radius: 18;
+    -fx-border-color: #FBBF24;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 18;
+}
+
+/* ================= TARJETAS Y PESTAÑAS ================= */
+.card-panel {
+    -fx-background-color: #F8FAFF;
+    -fx-border-color: #A5B4FC;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(30, 58, 138, 0.14), 10, 0, 0, 3);
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: linear-gradient(to right, #C7D2FE, #BAE6FD);
+    -fx-background-radius: 8 8 0 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #E0E7FF;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 6 16;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #1E3A8A;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to right, #2563EB, #4F46E5);
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ================= SUBPANELES TEMÁTICOS ================= */
+.panel-3d-box {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #60A5FA;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
+
+.panel-laser-box {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: #FBBF24;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
+
+.panel-cliente-box {
+    -fx-background-color: #F5F3FF;
+    -fx-border-color: #A78BFA;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+}
+
+.badge-title-3d {
+    -fx-text-fill: #1D4ED8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-title-laser {
+    -fx-text-fill: #B45309;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-title-cliente {
+    -fx-text-fill: #6D28D9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* ================= ETIQUETAS Y CAMPOS DE ENTRADA ================= */
+.section-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E3A8A;
+}
+
+.text-field,
+.combo-box,
+.spinner {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #93C5FD;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.text-field:focused,
+.combo-box:focused,
+.spinner:focused {
+    -fx-border-color: #2563EB;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.28), 6, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #0F172A;
+}
+
+/* ================= CAJA DE PRECIO Y BOTONES ================= */
+.price-box {
+    -fx-background-color: linear-gradient(to right, #CCFBF1, #D1FAE5);
+    -fx-border-color: #14B8A6;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+}
+
+.price-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #115E59;
+}
+
+.price-text {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F766E;
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #2563EB, #4F46E5);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #1D4ED8, #4338CA);
+}
+
+.btn-cliente {
+    -fx-background-color: linear-gradient(to right, #7C3AED, #6D28D9);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-cliente:hover {
+    -fx-background-color: linear-gradient(to right, #6D28D9, #5B21B6);
+}
+
+.btn-advance {
+    -fx-background-color: linear-gradient(to right, #16A34A, #059669);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-advance:hover {
+    -fx-background-color: linear-gradient(to right, #15803D, #047857);
+}
+
+/* ================= BARRA DE LEYENDA VISUAL I2 ================= */
+.legend-bar {
+    -fx-background-color: linear-gradient(to right, #EEF2FF, #E0F2FE);
+    -fx-border-color: #93C5FD;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14;
+    -fx-effect: dropshadow(gaussian, rgba(30, 58, 138, 0.10), 8, 0, 0, 2);
+}
+
+.legend-recibido,
+.legend-fabricacion,
+.legend-finalizado,
+.legend-entregado {
+    -fx-padding: 5 12;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-width: 1.2;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.legend-recibido    { -fx-background-color: #DBEAFE; -fx-text-fill: #1D4ED8; -fx-border-color: #60A5FA; }
+.legend-fabricacion { -fx-background-color: #FEF3C7; -fx-text-fill: #B45309; -fx-border-color: #FBBF24; }
+.legend-finalizado  { -fx-background-color: #D1FAE5; -fx-text-fill: #047857; -fx-border-color: #34D399; }
+.legend-entregado   { -fx-background-color: #E2E8F0; -fx-text-fill: #334155; -fx-border-color: #94A3B8; }
+
+/* ================= TABLA PRINCIPAL Y REGLA VISUAL I2 ================= */
+.table-view {
+    -fx-background-color: #F8FAFF;
+    -fx-border-color: #818CF8;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-table-cell-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(30, 58, 138, 0.14), 10, 0, 0, 3);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to right, #1E3A8A, #2563EB, #4F46E5);
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 2 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent rgba(255, 255, 255, 0.25) transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.placeholder-text {
+    -fx-text-fill: #475569;
+    -fx-font-style: italic;
+}
+
+.table-view .table-row-cell {
+    -fx-cell-size: 38px;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* 1. RECIBIDO */
+.table-view .table-row-cell.estado-recibido,
+.table-view .table-row-cell.estado-recibido:odd,
+.table-view .table-row-cell.estado-recibido:even {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: transparent transparent #BFDBFE #2563EB;
+    -fx-border-width: 0 0 1 5;
+}
+.table-view .table-row-cell.estado-recibido .table-cell {
+    -fx-text-fill: #1E3A8A;
+}
+
+/* 2. EN FABRICACIÓN */
+.table-view .table-row-cell.estado-fabricacion,
+.table-view .table-row-cell.estado-fabricacion:odd,
+.table-view .table-row-cell.estado-fabricacion:even {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: transparent transparent #FDE68A #D97706;
+    -fx-border-width: 0 0 1 5;
+}
+.table-view .table-row-cell.estado-fabricacion .table-cell {
+    -fx-text-fill: #92400E;
+    -fx-font-weight: bold;
+}
+
+/* 3. FINALIZADO */
+.table-view .table-row-cell.estado-finalizado,
+.table-view .table-row-cell.estado-finalizado:odd,
+.table-view .table-row-cell.estado-finalizado:even {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: transparent transparent #A7F3D0 #059669;
+    -fx-border-width: 0 0 1 5;
+}
+.table-view .table-row-cell.estado-finalizado .table-cell {
+    -fx-text-fill: #065F46;
+    -fx-font-weight: bold;
+}
+
+/* 4. ENTREGADO */
+.table-view .table-row-cell.estado-entregado,
+.table-view .table-row-cell.estado-entregado:odd,
+.table-view .table-row-cell.estado-entregado:even {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: transparent transparent #CBD5E1 #64748B;
+    -fx-border-width: 0 0 1 5;
+}
+.table-view .table-row-cell.estado-entregado .table-cell {
+    -fx-text-fill: #475569;
+    -fx-font-style: italic;
+}
+
+/* Filas seleccionadas: mantienen color y contraste */
+.table-view .table-row-cell.estado-recibido:filled:selected,
+.table-view:focused .table-row-cell.estado-recibido:filled:selected {
+    -fx-background-color: #DBEAFE;
+    -fx-border-color: #1D4ED8;
+    -fx-border-width: 1.5 1.5 1.5 6;
+}
+.table-view .table-row-cell.estado-recibido:filled:selected .table-cell {
+    -fx-text-fill: #1E3A8A;
+}
+
+.table-view .table-row-cell.estado-fabricacion:filled:selected,
+.table-view:focused .table-row-cell.estado-fabricacion:filled:selected {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #B45309;
+    -fx-border-width: 1.5 1.5 1.5 6;
+}
+.table-view .table-row-cell.estado-fabricacion:filled:selected .table-cell {
+    -fx-text-fill: #92400E;
+}
+
+.table-view .table-row-cell.estado-finalizado:filled:selected,
+.table-view:focused .table-row-cell.estado-finalizado:filled:selected {
+    -fx-background-color: #D1FAE5;
+    -fx-border-color: #047857;
+    -fx-border-width: 1.5 1.5 1.5 6;
+}
+.table-view .table-row-cell.estado-finalizado:filled:selected .table-cell {
+    -fx-text-fill: #065F46;
+}
+
+.table-view .table-row-cell.estado-entregado:filled:selected,
+.table-view:focused .table-row-cell.estado-entregado:filled:selected {
+    -fx-background-color: #CBD5E1;
+    -fx-border-color: #334155;
+    -fx-border-width: 1.5 1.5 1.5 6;
+}
+.table-view .table-row-cell.estado-entregado:filled:selected .table-cell {
+    -fx-text-fill: #1E293B;
+}
+
+.table-view .table-row-cell:empty,
+.table-view .table-row-cell:empty:odd,
+.table-view .table-row-cell:empty:even {
+    -fx-background-color: #F8FAFF;
+    -fx-border-width: 0;
+}
+
+/* ================= BARRA INFERIOR ================= */
+.bottom-bar {
+    -fx-background-color: #1E293B;
+    -fx-padding: 8 18;
+    -fx-border-color: #38BDF8 transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
+}
+
+.bottom-text {
+    -fx-text-fill: #E0F2FE;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
