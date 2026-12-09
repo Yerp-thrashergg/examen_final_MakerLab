@@ -32,14 +32,26 @@ public class CorteLaser extends TrabajoFabricacion {
 
     // Setter:
     public void setMaterial(String material) {
-        this.material = material;
-    }
+        if (material == null || material.trim().equals("")) {
+            throw new IllegalArgumentException("El material no puede estar vacío");
+        }
+        String materialLimpio = material.trim().toUpperCase();
+        if (materialLimpio.equalsIgnoreCase("acrílico") || materialLimpio.equalsIgnoreCase("madera") || materialLimpio.equalsIgnoreCase("cartón")) {
+            this.material = materialLimpio;
+        } else {
+            throw new IllegalArgumentException("El material debe ser acrílico, madera o cartón");
+        }
+    } // RDN No puede estar vacio y debe ser igual a madera, acrílico y cartón
+
     public void setSuperficie(int superficie) {
-        this.superficie = superficie;
-    }
+        if  (superficie > 0 && superficie <= 10000) {this.superficie = superficie;}
+        else {throw new IllegalArgumentException("La superficie debe ser entre 1 y 10000 cm²");}
+    } // RDN La superficie debe de estar entre 1 y 10000
+
     public void setMinutos(int minutos) {
-        this.minutos = minutos;
-    }
+        if (minutos > 0 && minutos <= 600) {this.minutos = minutos;}
+        throw new IllegalArgumentException("Debe de estar entre 1 y 600 minutos");
+    } // RDN Debe de estar entre 1 y 600 minutos
 
     // toString:
     @Override

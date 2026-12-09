@@ -13,7 +13,12 @@ public abstract class TrabajoFabricacion {
     public TrabajoFabricacion() {}
 
     // Constructor con datos:
-    public TrabajoFabricacion(String id_unico, Date fecha_solicitud, String estado, String descripcion) {
+    public TrabajoFabricacion(
+            String id_unico,
+            Date fecha_solicitud,
+            String estado,
+            String descripcion
+    ){
         this.id_unico = id_unico;
         this.fecha_solicitud = fecha_solicitud;
         this.estado = estado;
