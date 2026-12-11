@@ -12,13 +12,14 @@ public class CorteLaser extends TrabajoFabricacion {
     public CorteLaser() {}
 
     // Constructor con datos:
-    public CorteLaser(String id_unico,
-                      Date fecha_solicitud,
-                      String estado,
-                      String descripcion,
-                      String material,
-                      int superficie,
-                      int minutos)
+    public CorteLaser(
+        String id_unico,
+        Date fecha_solicitud,
+        String estado,
+        String descripcion,
+        String material,
+        int superficie,
+        int minutos)
     {
         super(id_unico, fecha_solicitud, estado, descripcion);
         this.material = material;
