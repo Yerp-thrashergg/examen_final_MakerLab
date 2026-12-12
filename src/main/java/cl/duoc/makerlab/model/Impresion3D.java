@@ -66,4 +66,10 @@ public class Impresion3D extends TrabajoFabricacion {
                 ", horas=" + horas +
                 '}';
     }
+
+    // Calculo acorde al mercado:
+    @Override
+    public double calcularCosto() {
+        return (gramos * 20) + (horas * 1500);
+    }
 }

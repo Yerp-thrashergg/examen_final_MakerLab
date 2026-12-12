@@ -59,14 +59,14 @@ public abstract class TrabajoFabricacion {
     } //RDN no definida aún
 
     public void setEstado(String estado) {
-        if (estado != null) {
-            if (estado.equals("RECIBIDO")||estado.equals("EN_FABRICACION")||estado.equals("FINALIZADO")||estado.equals("ENTREGADO")) {
-                this.estado = estado;
-            }else {
-                throw new IllegalArgumentException("El estado no es valido");
-            }
+        if (estado == null || estado.trim().equals("")) {
+            throw new IllegalArgumentException("El estado no puede estar vacío");
         }
-        throw new IllegalArgumentException("El estado no puede estar  vacio");
+        if (estado.equals("RECIBIDO") || estado.equals("EN_FABRICACION") || estado.equals("FINALIZADO") || estado.equals("ENTREGADO")) {
+            this.estado = estado;
+        } else {
+            throw new IllegalArgumentException("El estado no es válido");
+        }
     } // RDN No puede estar vacio y debe ser igual a RECIBIDO, EN_FABRICACION, FINALIZADO y ENTREGADO.
 
     public void setDescripcion(String descripcion) {
@@ -86,4 +86,8 @@ public abstract class TrabajoFabricacion {
                 ", descripcion='" + descripcion + '\'' +
                 '}';
     }
+
+    // Metodo abstracto:
+    public abstract double calcularCosto();
+
 }

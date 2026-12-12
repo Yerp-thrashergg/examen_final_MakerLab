@@ -57,8 +57,10 @@ public class CorteLaser extends TrabajoFabricacion {
     } // RDN La superficie debe de estar entre 1 y 10000
 
     public void setMinutos(int minutos) {
-        if (minutos > 0 && minutos <= 600) {this.minutos = minutos;}
-        throw new IllegalArgumentException("Debe de estar entre 1 y 600 minutos");
+        if (minutos < 1 || minutos > 600) {
+            throw new IllegalArgumentException("Debe de estar entre 1 y 600 minutos");
+        }
+        this.minutos = minutos;
     } // RDN Debe de estar entre 1 y 600 minutos
 
     // toString:
@@ -69,5 +71,11 @@ public class CorteLaser extends TrabajoFabricacion {
                 ", superficie=" + superficie +
                 ", minutos=" + minutos +
                 '}';
+    }
+
+    // Calculo acorde al mercado:
+    @Override
+    public double calcularCosto() {
+        return (superficie * 3) + (minutos * 120);
     }
 }
