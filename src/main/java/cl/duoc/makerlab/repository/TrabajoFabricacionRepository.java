@@ -36,7 +36,7 @@ public class TrabajoFabricacionRepository {
         }
 
         // Ver trabajo:
-        public TrabajoFabricacion buscarTrabajo(int id) throws SQLException {
+        public TrabajoFabricacion buscarTrabajo() throws SQLException {
             TrabajoFabricacion trabajo = null;
             try{}catch(Exception ex){
                 System.err.println(ex.getMessage());
