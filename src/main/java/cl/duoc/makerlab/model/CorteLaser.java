@@ -2,7 +2,7 @@ package cl.duoc.makerlab.model;
 
 import java.util.Date;
 
-public class CorteLaser extends TrabajoFabricacion {
+public class CorteLaser extends TrabajoFabricacion implements Procesable {
 
     private String material;
     private int superficie;
@@ -77,5 +77,23 @@ public class CorteLaser extends TrabajoFabricacion {
     @Override
     public double calcularCosto() {
         return (superficie * 3) + (minutos * 120);
+    }
+
+    // Metodo de la interface:
+    @Override
+    public boolean avanzarEstado() {
+        if (getEstado().equals("RECIBIDO")) {
+            setEstado("EN_FABRICACION");
+            return true;
+        }
+        if (getEstado().equals("EN_FABRICACION")) {
+            setEstado("FINALIZADO");
+            return true;
+        }
+        if (getEstado().equals("FINALIZADO")) {
+            setEstado("ENTREGADO");
+            return true;
+        }
+        return false;
     }
 }

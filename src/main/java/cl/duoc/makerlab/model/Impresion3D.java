@@ -2,7 +2,7 @@ package cl.duoc.makerlab.model;
 
 import java.util.Date;
 
-public class Impresion3D extends TrabajoFabricacion {
+public class Impresion3D extends TrabajoFabricacion implements Procesable {
     private String material3D;
     private int gramos;
     private int horas;
@@ -71,5 +71,23 @@ public class Impresion3D extends TrabajoFabricacion {
     @Override
     public double calcularCosto() {
         return (gramos * 20) + (horas * 1500);
+    }
+
+    // Metodo de la interface:
+    @Override
+    public boolean avanzarEstado() {
+        if (getEstado().equals("RECIBIDO")) {
+            setEstado("EN_FABRICACION");
+            return true;
+        }
+        if (getEstado().equals("EN_FABRICACION")) {
+            setEstado("FINALIZADO");
+            return true;
+        }
+        if (getEstado().equals("FINALIZADO")) {
+            setEstado("ENTREGADO");
+            return true;
+        }
+        return false;
     }
 }
