@@ -15,51 +15,78 @@ public class TrabajoFabricacionRepository {
     // CRUD
 
     // Create:
-    public boolean agregarTrabajo() throws SQLException {
+    public boolean agregarTrabajo(TrabajoFabricacion trabajo) throws SQLException {
         boolean creado = false;
-        try{}catch(Exception ex){
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
             System.err.println(ex.getMessage());
-        }finally{
-            coneLocal.close();
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
         }
         return creado;
     }
 
     // Read:
-        // Ver todos los Trabajos:
-        public ArrayList<TrabajoFabricacion> verTrabajos() throws SQLException {
-            ArrayList<TrabajoFabricacion> trabajos = new ArrayList<>();
-            try {} catch (Exception ex) {
-                System.err.println(ex.getMessage());
-            }finally{coneLocal.close();}
-            return trabajos;
+    // Ver todos los Trabajos:
+    public ArrayList<TrabajoFabricacion> verTrabajos() throws SQLException {
+        ArrayList<TrabajoFabricacion> trabajos = new ArrayList<>();
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
         }
+        return trabajos;
+    }
 
-        // Ver trabajo:
-        public TrabajoFabricacion buscarTrabajo() throws SQLException {
-            TrabajoFabricacion trabajo = null;
-            try{}catch(Exception ex){
-                System.err.println(ex.getMessage());
-            }finally{coneLocal.close();}
-            return trabajo;
+    // Ver trabajo:
+    public TrabajoFabricacion buscarTrabajo(String idUnico) throws SQLException {
+        TrabajoFabricacion trabajo = null;
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
         }
+        return trabajo;
+    }
 
     // Update:
-    public boolean modificarTrabajo() throws SQLException {
+    public boolean modificarTrabajo(TrabajoFabricacion trabajo) throws SQLException {
         boolean modificado = false;
-        try{}catch(Exception ex){
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
             System.err.println(ex.getMessage());
-        }finally{coneLocal.close();}
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
         return modificado;
     }
 
     // Delete:
-    public boolean eliminarTrabajo() throws SQLException {
+    public boolean eliminarTrabajo(String idUnico) throws SQLException {
         boolean eliminado = false;
-        try{}catch(Exception ex){
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
             System.err.println(ex.getMessage());
-        }finally{coneLocal.close();}
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
         return eliminado;
     }
-
 }

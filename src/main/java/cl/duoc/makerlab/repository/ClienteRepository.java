@@ -15,51 +15,78 @@ public class ClienteRepository {
     // CRUD
 
     // Create:
-    public boolean crearCliente() throws SQLException {
+    public boolean crearCliente(Cliente cliente) throws SQLException {
         boolean creado = false;
-        try{}catch (Exception ex){
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
             System.err.println(ex.getMessage());
-        }finally{coneLocal.close();}
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
         return creado;
     }
 
     // Read:
-        // Ver todos los clientes:
-        public ArrayList<Cliente> verClientes() throws SQLException {
-            ArrayList<Cliente> clientes = new ArrayList<>();
-            try{}catch (Exception ex){
-                System.err.println(ex.getMessage());
-            }finally{
+    // Ver todos los clientes:
+    public ArrayList<Cliente> verClientes() throws SQLException {
+        ArrayList<Cliente> clientes = new ArrayList<>();
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        } finally {
+            if (coneLocal != null) {
                 coneLocal.close();
             }
-            return clientes;
         }
+        return clientes;
+    }
 
-        // Ver cliente:
-        public Cliente verCliente() throws SQLException {
+    // Ver cliente:
+    public Cliente verCliente(int idCliente) throws SQLException {
         Cliente c = new Cliente();
-        try{}catch (Exception ex){
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
             System.err.println(ex.getMessage());
-        }finally{coneLocal.close();}
-        return c;
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
         }
+        return c;
+    }
 
     // Update:
-    public boolean modificarCiente() throws SQLException {
+    public boolean modificarCiente(Cliente cliente) throws SQLException {
         boolean modificado = false;
-        try{}catch (Exception ex){
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
             System.err.println(ex.getMessage());
-        }finally{coneLocal.close();}
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
         return modificado;
     }
 
     // Delete:
-    public boolean eliminarCliente() throws SQLException {
+    public boolean eliminarCliente(int idCliente) throws SQLException {
         boolean eliminado = false;
-        try{}catch (Exception ex){
+        try {
+            // Pendiente implementacion DAO / BD
+        } catch (Exception ex) {
             System.err.println(ex.getMessage());
-        }finally{coneLocal.close();}
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
         return eliminado;
     }
-
 }
