@@ -7,6 +7,7 @@ public abstract class TrabajoFabricacion {
     protected Date  fecha_solicitud;
     protected String estado;
     protected String descripcion;
+    protected Cliente cliente;
 
 
     // Constructor vacio:
@@ -28,6 +29,10 @@ public abstract class TrabajoFabricacion {
     // Getter:
     public String getId_unico() {
         return id_unico;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
     }
 
     public Date getFecha_solicitud() {
@@ -75,6 +80,13 @@ public abstract class TrabajoFabricacion {
         }
         this.descripcion = descripcion;
     }  // RDN no puede estar vacia.
+
+    public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("Debe seleccionar un cliente.");
+        }
+        this.cliente = cliente;
+    }
 
     // toString:
     @Override
