@@ -17,7 +17,7 @@
             stylesheets="@styles.css"
             xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.makerlab.controller.TrabajoFabricacionController">
+            fx:controller="cl.duoc.makerlab.controller.MakerLabController">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="barra-superior">

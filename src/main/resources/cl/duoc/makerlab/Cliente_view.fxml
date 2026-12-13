@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="330.0" prefWidth="360.0" spacing="8.0"
+<VBox prefHeight="290.0" prefWidth="360.0" spacing="8.0"
       stylesheets="@styles.css"
       xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -19,17 +19,14 @@
 
     <Label text="Registrar Nuevo Cliente" styleClass="subtitulo"/>
 
-    <Label text="RUT / Identificador:"/>
-    <TextField fx:id="txtId" promptText="Ej: 19.456.789-K"/>
-
     <Label text="Nombre completo:"/>
     <TextField fx:id="txtNombre" promptText="Ej: Camila Soto"/>
 
     <Label text="Correo electrónico:"/>
-    <TextField fx:id="txtCorreo" promptText="camila@correo.cl"/>
+    <TextField fx:id="txtCorreo" promptText="Ej: camila@correo.cl"/>
 
-    <Label text="Teléfono:"/>
-    <TextField fx:id="txtTelefono" promptText="+56 9 1234 5678"/>
+    <Label text="Teléfono (9 dígitos):"/>
+    <TextField fx:id="txtTelefono" promptText="Ej: 912345678"/>
 
     <Label fx:id="lblError" text="" styleClass="texto-error"/>
 
