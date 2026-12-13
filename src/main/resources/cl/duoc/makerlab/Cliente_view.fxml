@@ -1,14 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox prefHeight="330.0" prefWidth="360.0" spacing="8.0"
+      stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.makerlab.controller.ClienteController">
 
-</AnchorPane>
+    <padding>
+        <Insets top="16.0" right="18.0" bottom="16.0" left="18.0"/>
+    </padding>
+
+    <Label text="Registrar Nuevo Cliente" styleClass="subtitulo"/>
+
+    <Label text="RUT / Identificador:"/>
+    <TextField fx:id="txtId" promptText="Ej: 19.456.789-K"/>
+
+    <Label text="Nombre completo:"/>
+    <TextField fx:id="txtNombre" promptText="Ej: Camila Soto"/>
+
+    <Label text="Correo electrónico:"/>
+    <TextField fx:id="txtCorreo" promptText="camila@correo.cl"/>
+
+    <Label text="Teléfono:"/>
+    <TextField fx:id="txtTelefono" promptText="+56 9 1234 5678"/>
+
+    <Label fx:id="lblError" text="" styleClass="texto-error"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secundario"/>
+        <Button text="Guardar Cliente" onAction="#onGuardar" styleClass="btn-principal"/>
+    </HBox>
+
+</VBox>
