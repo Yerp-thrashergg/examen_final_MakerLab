@@ -1,7 +1,7 @@
 package cl.duoc.makerlab.model;
 
 public class Cliente {
-    private String id_cliente;
+    private int id_cliente;
     private String nombreCompleto;
     private String correo;
     private String telefono;
@@ -10,20 +10,16 @@ public class Cliente {
     public Cliente() {}
 
     // Constructor con datos:
-    public Cliente(
-            String id_cliente,
-            String nombreCompleto,
-            String correo,
-            String telefono)
-    {
+
+    public Cliente(int id_cliente, String nombreCompleto, String telefono, String correo) {
         this.id_cliente = id_cliente;
         this.nombreCompleto = nombreCompleto;
-        this.correo = correo;
         this.telefono = telefono;
+        this.correo = correo;
     }
 
     // Getter:
-    public String getId_cliente() {
+    public int getId_cliente() {
         return id_cliente;
     }
     public String getNombreCompleto() {
@@ -37,27 +33,12 @@ public class Cliente {
     }
 
     // Setter:
-    public void setId_cliente(String id_cliente) {
-        if (id_cliente == null || id_cliente.trim().equals("")) {
-            throw new IllegalArgumentException("El RUT no puede estar vacío");
+    public void setId_cliente(int id_cliente) {
+        if (id_cliente < 0) {
+            throw new IllegalArgumentException("El id del cliente no puede ser negativo");
         }
-        String rut = id_cliente.trim().replace(".", "").toUpperCase();
-        if (rut.length() < 9 || rut.length() > 10 || rut.charAt(rut.length() - 2) != '-') {
-            throw new IllegalArgumentException("El RUT debe tener el formato 12345678-9");
-        }
-        String cuerpo = rut.substring(0, rut.length() - 2);
-        for (int i = 0; i < cuerpo.length(); i++) {
-            if (!Character.isDigit(cuerpo.charAt(i))) {
-                throw new IllegalArgumentException("El RUT solo debe tener números antes del guion");
-            }
-        }
-        char dv = rut.charAt(rut.length() - 1);
-        if (!Character.isDigit(dv) && dv != 'K') {
-            throw new IllegalArgumentException("El dígito verificador debe ser un número o K");
-        }
-
-        this.id_cliente = rut;
-    } // RDN formato 12345678-9, sin puntos; el dígito verificador es número o K
+        this.id_cliente = id_cliente;
+    } // RDN no puede ser negativo (0 = cliente aún no guardado en la BD)
 
     public void setNombreCompleto(String nombreCompleto) {
         if (nombreCompleto == null || nombreCompleto.trim().equals("")) {

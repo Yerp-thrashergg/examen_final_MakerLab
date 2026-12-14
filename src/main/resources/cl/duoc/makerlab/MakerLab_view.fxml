@@ -1,89 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.Spinner?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="650.0" prefWidth="1100.0"
-            stylesheets="@styles.css"
-            xmlns="http://javafx.com/javafx/17"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.makerlab.controller.MakerLabController">
+<BorderPane prefHeight="650.0" prefWidth="1100.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.makerlab.controller.MakerLabController">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="barra-superior">
             <padding>
-                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
+                <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
             </padding>
-            <Label text="MakerLab - Gestión de Trabajos" styleClass="titulo-app"/>
-            <Label fx:id="lblCapacidad3D" text="3D activos: 0 / 8" styleClass="etiqueta-capacidad"/>
-            <Label fx:id="lblCapacidadLaser" text="Láser activos: 0 / 5" styleClass="etiqueta-capacidad"/>
+            <Label styleClass="titulo-app" text="MakerLab - Gestión de Trabajos" />
+            <Label fx:id="lblCapacidad3D" styleClass="etiqueta-capacidad" text="3D activos: 0 / 8" />
+            <Label fx:id="lblCapacidadLaser" styleClass="etiqueta-capacidad" text="Láser activos: 0 / 5" />
         </HBox>
     </top>
 
     <left>
         <VBox prefWidth="310.0" spacing="8.0" styleClass="panel-formulario">
             <padding>
-                <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+                <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
             </padding>
 
-            <Label text="Nuevo Trabajo" styleClass="subtitulo"/>
+            <Label styleClass="subtitulo" text="Nuevo Trabajo" />
 
-            <Label text="Cliente:"/>
+            <Label text="Cliente:" />
             <HBox spacing="6.0">
-                <ComboBox fx:id="cbCliente" prefWidth="205.0" promptText="Seleccione cliente"/>
-                <Button fx:id="btnNuevoCliente" text="+ Nuevo" onAction="#onAbrirNuevoCliente" styleClass="btn-secundario"/>
+                <ComboBox fx:id="cbCliente" prefWidth="205.0" promptText="Seleccione cliente" />
+                <Button fx:id="btnNuevoCliente" onAction="#onAbrirNuevoCliente" styleClass="btn-secundario" text="+ Nuevo" />
             </HBox>
 
-            <Label text="Tipo de trabajo:"/>
-            <ComboBox fx:id="cbTipoTrabajo" prefWidth="280.0" promptText="Seleccione tipo"/>
+            <Label text="Tipo de trabajo:" />
+            <ComboBox fx:id="cbTipoTrabajo" prefWidth="280.0" promptText="Seleccione tipo" />
 
-            <Label text="Descripción:"/>
-            <TextField fx:id="txtDescripcion" promptText="Ej: Pieza soporte / Letrero"/>
+            <Label text="Descripción:" />
+            <TextField fx:id="txtDescripcion" promptText="Ej: Pieza soporte / Letrero" />
 
-            <Separator/>
+            <Separator />
 
             <VBox fx:id="panel3D" spacing="6.0">
-                <Label text="Material 3D:"/>
-                <ComboBox fx:id="cbMaterial3D" prefWidth="280.0" promptText="PLA / ABS / PETG"/>
+                <Label text="Material 3D:" />
+                <ComboBox fx:id="cbMaterial3D" prefWidth="280.0" promptText="PLA / ABS / PETG" />
 
-                <Label text="Gramos (1 - 1000):"/>
-                <Spinner fx:id="spGramos" editable="true" prefWidth="280.0"/>
+                <Label text="Gramos (1 - 1000):" />
+                <Spinner fx:id="spGramos" editable="true" prefWidth="280.0" />
 
-                <Label text="Horas estimadas (1 - 48):"/>
-                <Spinner fx:id="spHoras3D" editable="true" prefWidth="280.0"/>
+                <Label text="Horas estimadas (1 - 48):" />
+                <Spinner fx:id="spHoras3D" editable="true" prefWidth="280.0" />
             </VBox>
 
-            <VBox fx:id="panelLaser" managed="false" visible="false" spacing="6.0">
-                <Label text="Material Láser:"/>
-                <ComboBox fx:id="cbMaterialLaser" prefWidth="280.0" promptText="Madera / Acrílico / Cartón"/>
+            <VBox fx:id="panelLaser" managed="false" spacing="6.0" visible="false">
+                <Label text="Material Láser:" />
+                <ComboBox fx:id="cbMaterialLaser" prefWidth="280.0" promptText="Madera / Acrílico / Cartón" />
 
-                <Label text="Superficie cm2 (1 - 10000):"/>
-                <Spinner fx:id="spSuperficie" editable="true" prefWidth="280.0"/>
+                <Label text="Superficie cm2 (1 - 10000):" />
+                <Spinner fx:id="spSuperficie" editable="true" prefWidth="280.0" />
 
-                <Label text="Minutos (1 - 600):"/>
-                <Spinner fx:id="spMinutosLaser" editable="true" prefWidth="280.0"/>
+                <Label text="Minutos (1 - 600):" />
+                <Spinner fx:id="spMinutosLaser" editable="true" prefWidth="280.0" />
             </VBox>
 
-            <Separator/>
+            <Separator />
 
             <HBox alignment="CENTER_LEFT" spacing="8.0">
-                <Label text="Costo estimado:" styleClass="subtitulo"/>
-                <Label fx:id="lblPrecioEstimado" text="0" styleClass="texto-precio"/>
+                <Label styleClass="subtitulo" text="Costo estimado:" />
+                <Label fx:id="lblPrecioEstimado" styleClass="texto-precio" text="0" />
             </HBox>
 
             <HBox spacing="8.0">
-                <Button fx:id="btnRegistrarTrabajo" text="Registrar" onAction="#onRegistrarTrabajo" prefWidth="136.0" styleClass="btn-principal"/>
-                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiarFormulario" prefWidth="136.0" styleClass="btn-secundario"/>
+                <Button fx:id="btnRegistrarTrabajo" onAction="#onRegistrarTrabajo" prefWidth="136.0" styleClass="btn-principal" text="Registrar" />
+                <Button fx:id="btnLimpiar" onAction="#onLimpiarFormulario" prefWidth="136.0" styleClass="btn-secundario" text="Limpiar" />
             </HBox>
         </VBox>
     </left>
@@ -91,37 +78,37 @@
     <center>
         <VBox spacing="10.0">
             <padding>
-                <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+                <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
             </padding>
 
             <HBox alignment="CENTER_LEFT" spacing="10.0">
-                <Label text="Buscar:"/>
-                <TextField fx:id="txtBuscar" prefWidth="260.0" promptText="Código, cliente, descripción o estado..."/>
-                <Label text="Recibido" styleClass="leyenda-recibido"/>
-                <Label text="En fabricación" styleClass="leyenda-fabricacion"/>
-                <Label text="Finalizado" styleClass="leyenda-finalizado"/>
-                <Label text="Entregado" styleClass="leyenda-entregado"/>
+                <Label text="Buscar:" />
+                <TextField fx:id="txtBuscar" prefWidth="260.0" promptText="Código, cliente, descripción o estado..." />
+                <Label styleClass="leyenda-recibido" text="Recibido" />
+                <Label styleClass="leyenda-fabricacion" text="En fabricación" />
+                <Label styleClass="leyenda-finalizado" text="Finalizado" />
+                <Label styleClass="leyenda-entregado" text="Entregado" />
             </HBox>
 
             <TableView fx:id="tablaTrabajos" VBox.vgrow="ALWAYS">
                 <placeholder>
-                    <Label text="No hay trabajos registrados."/>
+                    <Label text="No hay trabajos registrados." />
                 </placeholder>
                 <columns>
-                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="120.0"/>
-                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="130.0"/>
-                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105.0"/>
-                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="160.0"/>
-                    <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="140.0"/>
-                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="85.0"/>
-                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110.0"/>
+                    <TableColumn fx:id="colCodigo" prefWidth="120.0" text="Código" />
+                    <TableColumn fx:id="colCliente" prefWidth="130.0" text="Cliente" />
+                    <TableColumn fx:id="colTipo" prefWidth="105.0" text="Tipo" />
+                    <TableColumn fx:id="colDescripcion" prefWidth="160.0" text="Descripción" />
+                    <TableColumn fx:id="colDetalle" prefWidth="140.0" text="Detalle" />
+                    <TableColumn fx:id="colPrecio" prefWidth="107.0" text="Precio" />
+                    <TableColumn fx:id="colEstado" prefWidth="88.0" text="Estado" />
                 </columns>
             </TableView>
 
             <HBox alignment="CENTER_LEFT" spacing="10.0">
-                <Button fx:id="btnAvanzarEstado" text="Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-verde"/>
-                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminarTrabajo" styleClass="btn-rojo"/>
-                <Label fx:id="lblMensaje" text="Listo." styleClass="texto-mensaje"/>
+                <Button fx:id="btnAvanzarEstado" onAction="#onAvanzarEstado" styleClass="btn-verde" text="Avanzar Estado" />
+                <Button fx:id="btnEliminar" onAction="#onEliminarTrabajo" styleClass="btn-rojo" text="Eliminar" />
+                <Label fx:id="lblMensaje" styleClass="texto-mensaje" text="Listo." />
             </HBox>
         </VBox>
     </center>

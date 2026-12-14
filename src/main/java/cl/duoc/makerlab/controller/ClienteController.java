@@ -36,8 +36,8 @@ public class ClienteController {
             Cliente nuevo = new Cliente(
                     0,
                     txtNombre.getText(),
-                    txtCorreo.getText(),
-                    txtTelefono.getText()
+                    txtTelefono.getText(),
+                    txtCorreo.getText()
             );
 
             boolean guardado = clienteRepo.crearCliente(nuevo);

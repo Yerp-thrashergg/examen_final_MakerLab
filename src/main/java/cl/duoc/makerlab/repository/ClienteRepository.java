@@ -22,12 +22,11 @@ public class ClienteRepository {
         boolean creado = false;
         try{
             coneLocal = new Conexion().getCone();
-            String sql = "INSERT INTO cliente (id_cliente,nombreCompleto,correo,telefono) VALUES (?,?,?,?)";
+            String sql = "INSERT INTO cliente (nombreCompleto,correo,telefono) VALUES (?,?,?)";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-            ps.setString(1,c.getId_cliente());
-            ps.setString(2, c.getNombreCompleto());
-            ps.setString(3, c.getCorreo());
-            ps.setString(4, c.getTelefono());
+            ps.setString(1, c.getNombreCompleto());
+            ps.setString(2, c.getCorreo());
+            ps.setString(3, c.getTelefono());
             int res = ps.executeUpdate();
             if (res == 1) {
                 creado = true;
@@ -51,10 +50,10 @@ public class ClienteRepository {
                 ResultSet rs = ps.executeQuery();
                 while (rs.next()) {
                     Cliente c = new Cliente(
-                            rs.getString("id_cliente"),
-                            rs.getString("nombreCompleto"),
-                            rs.getString("correo"),
-                            rs.getString("telefono")
+                            rs.getInt(1),
+                            rs.getString(2),
+                            rs.getString(3),
+                            rs.getString(4)
                     );
                     clientes.add(c);
                 }}catch (Exception ex){
@@ -66,23 +65,26 @@ public class ClienteRepository {
         } // Listo
 
         // Ver cliente:
-        public Cliente verCliente(String id_cliente) throws SQLException {
-        Cliente c = new Cliente();
-        try{
-            coneLocal = new Conexion().getCone();
-            String sql = "SELECT id_cliente, nombreCompleto, correo, telefono FROM cliente WHERE id_cliente = ?";
-            PreparedStatement ps = coneLocal.prepareStatement(sql);
-            ps.setString(1, id_cliente);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                c.setId_cliente(rs.getString("id_cliente"));
-                c.setNombreCompleto(rs.getString("nombreCompleto"));
-                c.setCorreo(rs.getString("correo"));
-                c.setTelefono(rs.getString("telefono"));
-            }}catch (Exception ex){
-            System.err.println(ex.getMessage());
-        }finally{coneLocal.close();}
-        return c;
+        public Cliente verCliente(String nombre) throws SQLException {
+            Cliente c = null;
+            try{
+                coneLocal = new Conexion().getCone();
+                String sql = "SELECT id_cliente, nombreCompleto, correo, telefono FROM cliente WHERE nombreCompleto = ?"; // <-- 2. nombreCompleto en vez de nombre
+                PreparedStatement ps = coneLocal.prepareStatement(sql);
+                ps.setString(1,nombre);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) {
+                    c = new Cliente();
+                    c.setId_cliente(rs.getInt(1));
+                    c.setNombreCompleto(rs.getString(2));
+                    c.setCorreo(rs.getString(3));
+                    c.setTelefono(rs.getString(4));
+                }}catch (Exception ex){
+                System.err.println(ex.getMessage());
+            }finally{
+                coneLocal.close();
+            }
+            return c;
         } // Listo
 
     // Update:
@@ -92,7 +94,7 @@ public class ClienteRepository {
             coneLocal = new Conexion().getCone();
             String sql = "UPDATE cliente SET nombreCompleto = ?, correo = ?, telefono = ? WHERE id_cliente = ?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-            ps.setString(4,c.getId_cliente());
+            ps.setInt(4,c.getId_cliente());
             ps.setString(1, c.getNombreCompleto());
             ps.setString(2, c.getCorreo());
             ps.setString(3, c.getTelefono());
