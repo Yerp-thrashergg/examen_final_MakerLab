@@ -1,0 +1,61 @@
+-- 1. Crear y seleccionar la base de datos (respetando el nombre en Conexion.java)
+CREATE DATABASE IF NOT EXISTS Makerlab
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE Makerlab;
+
+-- 2. Tabla Cliente (calza con Cliente.java y ClienteRepository.java)
+CREATE TABLE IF NOT EXISTS cliente (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    nombreCompleto VARCHAR(100) NOT NULL,
+    correo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(9) NOT NULL
+);
+
+-- 3. Tabla Trabajo (calza con TrabajoFabricacion, Impresion3D, CorteLaser y TrabajoFabricacionRepository)
+CREATE TABLE IF NOT EXISTS trabajo (
+    id_unico VARCHAR(15) PRIMARY KEY,
+    fecha_solicitud DATE NOT NULL,
+    estado VARCHAR(20) NOT NULL,
+    descripcion VARCHAR(255) NOT NULL,
+    id_cliente INT NOT NULL,
+    tipo_trabajo VARCHAR(20) NOT NULL,
+
+    -- Campos exclusivos de Impresion3D (NULL si es CorteLaser)
+    material3D VARCHAR(10) NULL,
+    gramos INT NULL,
+    horas INT NULL,
+
+    -- Campos exclusivos de CorteLaser (NULL si es Impresion3D)
+    material VARCHAR(20) NULL,
+    superficie INT NULL,
+    minutos INT NULL,
+
+    -- Relación con Cliente
+    CONSTRAINT fk_trabajo_cliente FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+-- ==========================================
+-- DATOS DE PRUEBA (Opcional, para probar tu vista)
+-- ==========================================
+
+INSERT INTO cliente (nombreCompleto, correo, telefono) VALUES
+('Camila Rojas', 'camila.rojas@duocuc.cl', '987654321'),
+('Matías Soto', 'matias.soto@gmail.com', '912345678');
+
+INSERT INTO trabajo (
+    id_unico, fecha_solicitud, estado, descripcion, id_cliente, tipo_trabajo,
+    material3D, gramos, horas, material, superficie, minutos
+) VALUES
+(
+    'ML-20261213-001', '2026-12-13', 'RECIBIDO', 'Soporte articulado para cámara', 1, 'IMPRESION_3D',
+    'PLA', 150, 4, NULL, NULL, NULL
+),
+(
+    'ML-20261213-002', '2026-12-13', 'EN_FABRICACION', 'Letrero luminoso taller MakerLab', 2, 'CORTE_LASER',
+    NULL, NULL, NULL, 'ACRÍLICO', 2500, 35
+);
